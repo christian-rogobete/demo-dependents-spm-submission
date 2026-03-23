@@ -1,0 +1,18 @@
+name: Swift Dependency Submission
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  swift-dependency-submission:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+      - uses: vapor/swiftly-action@v0.2.1
+        with:
+          toolchain: latest
+      - uses: vapor-community/swift-dependency-submission@v0.2.0
